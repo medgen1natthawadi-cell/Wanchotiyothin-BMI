@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Kawaii BMI Adventure - อาณาจักรสุขภาพมหัศจรรย์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&family=Itim&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --p-pink: #ffafcc;
+            --p-blue: #bde0fe;
+            --p-purple: #cdb4db;
+            --p-yellow: #ffdea3;
+            --p-green: #b9fbc0;
+            --ink: #4a4a4a;
+        }
+
+        body {
+            font-family: 'Mali', cursive;
+            background: linear-gradient(to bottom, #a2d2ff, #ffafcc);
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .itim-font { font-family: 'Itim', cursive; }
+
+        /* Magical Background Elements */
+        .cloud-bg {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.8;
+            filter: drop-shadow(0 5px 15px rgba(255,255,255,0.5));
+        }
+
+        @keyframes float-horizontal {
+            from { transform: translateX(-200px); }
+            to { transform: translateX(110vw); }
+        }
+
+        /* Glass Sticker UI */
+        .magic-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border: 6px solid white;
+            border-radius: 60px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1), 0 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .puffy-input {
+            background: white;
+            border: 4px solid var(--p-pink);
+            border-radius: 25px;
+            box-shadow: 6px 6px 0px var(--p-pink);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .puffy-input:focus {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 175, 204, 0.4);
+            outline: none;
+        }
+
+        .btn-rainbow {
+            background: linear-gradient(45deg, #ffafcc, #bde0fe, #cdb4db);
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite;
+            border: 4px solid white;
+            border-radius: 30px;
+            box-shadow: 0 10px 0px #db86aa;
+            color: white;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn-rainbow:active {
+            transform: translateY(6px);
+            box-shadow: 0 4px 0px #db86aa;
+        }
+
+        /* Character Animations */
+        @keyframes wink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        .wink-anim { animation: wink 4s infinite; }
+
+        @keyframes dance {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            25% { transform: translateY(-10px) rotate(5deg); }
+            75% { transform: translateY(-10px) rotate(-5deg); }
+        }
+        .dance-anim { animation: dance 2s infinite ease-in-out; }
+
+        .sticker-pop {
+            animation: pop-sticker 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop-sticker {
+            0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            animation: float-up 2s ease-out forwards;
+        }
+        @keyframes float-up {
+            to { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center p-4">
+
+    <!-- Background Decoration -->
+    <div id="clouds-container"></div>
+    
+    <!-- Character Parade (Top) -->
+    <div class="flex gap-4 mb-4 mt-8">
+        <div class="dance-anim" style="animation-delay: 0s">🐰</div>
+        <div class="dance-anim" style="animation-delay: 0.2s">🐱</div>
+        <div class="dance-anim" style="animation-delay: 0.4s">🐻</div>
+        <div class="dance-anim" style="animation-delay: 0.6s">🐥</div>
+        <div class="dance-anim" style="animation-delay: 0.8s">🐼</div>
+    </div>
+
+    <div class="magic-card w-full max-w-5xl p-8 md:p-14 relative z-10">
+        
+        <!-- Header with Animated Mascot -->
+        <div class="text-center mb-12 relative">
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2">
+                <!-- Main Boss: King Panda -->
+                <svg id="king-panda" class="dance-anim" width="140" height="140" viewBox="0 0 100 100">
+                    <circle cx="25" cy="30" r="10" fill="#333"/>
+                    <circle cx="75" cy="30" r="10" fill="#333"/>
+                    <circle cx="50" cy="60" r="40" fill="white" stroke="#333" stroke-width="3"/>
+                    <ellipse cx="35" cy="55" rx="8" ry="10" fill="#333"/>
+                    <ellipse cx="65" cy="55" rx="8" ry="10" fill="#333"/>
+                    <circle class="wink-anim" cx="35" cy="55" r="3" fill="white"/>
+                    <circle class="wink-anim" cx="65" cy="55" r="3" fill="white"/>
+                    <path d="M45,72 Q50,76 55,72" fill="none" stroke="#333" stroke-width="2"/>
+                    <text x="35" y="30" font-size="20">👑</text>
+                </svg>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-[#fb6f92] itim-font drop-shadow-lg mt-12">
+                Health Kingdom!
+            </h1>
+            <p class="text-gray-500 font-bold text-xl mt-2">✨ แดนมหัศจรรย์ของคนรักสุขภาพ ✨</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            
+            <!-- Left: Inputs Layer -->
+            <div class="space-y-8">
+                <div class="flex gap-6 justify-center">
+                    <button onclick="setChar('boy')" id="btn-boy" class="flex-1 bg-blue-100 p-6 rounded-[35px] border-4 border-white shadow-xl transition-all active:scale-95">
+                        <span class="text-5xl block mb-2">👦</span>
+                        <span class="font-bold text-blue-500 uppercase">Prince</span>
+                    </button>
+                    <button onclick="setChar('girl')" id="btn-girl" class="flex-1 bg-pink-100 p-6 rounded-[35px] border-4 border-pink-400 shadow-xl transition-all active:scale-95">
+                        <span class="text-5xl block mb-2">👧</span>
+                        <span class="font-bold text-pink-500 uppercase">Princess</span>
+                    </button>
+                </div>
+
+                <div class="bg-gradient-to-br from-white to-pink-50 p-8 rounded-[45px] border-4 border-dashed border-pink-200 space-y-6 shadow-inner">
+                    <div class="relative group">
+                        <span class="absolute -left-10 top-8 text-4xl group-hover:rotate-12 transition-all">⚖️</span>
+                        <label class="block text-sm font-bold text-pink-400 mb-2 ml-4">น้ำหนัก (kg)</label>
+                        <input type="number" id="weight" placeholder="00.0" class="puffy-input w-full p-5 text-3xl font-bold text-center text-gray-700">
+                    </div>
+                    <div class="relative group">
+                        <span class="absolute -right-10 top-8 text-4xl group-hover:-rotate-12 transition-all">🦒</span>
+                        <label class="block text-sm font-bold text-blue-400 mb-2 ml-4">ส่วนสูง (cm)</label>
+                        <input type="number" id="height" placeholder="000" class="puffy-input w-full p-5 text-3xl font-bold text-center text-gray-700">
+                    </div>
+                </div>
+
+                <button onclick="magicReveal()" class="w-full btn-rainbow py-7 text-4xl font-bold itim-font hover:scale-105 active:scale-95 shadow-2xl">
+                    เสกผลสุขภาพ! 🪄✨
+                </button>
+            </div>
+
+            <!-- Right: Magical Result Theater -->
+            <div class="flex flex-col items-center justify-center bg-white/40 rounded-[60px] border-4 border-white p-10 relative min-h-[500px] shadow-xl overflow-hidden">
+                
+                <div id="idle-mascot" class="text-center">
+                    <div class="text-9xl mb-6 bounce">🔮</div>
+                    <p class="itim-font text-3xl text-gray-400">"รอกดปุ่มอยู่นะจ๊ะ..."</p>
+                </div>
+
+                <!-- Magical Result Card -->
+                <div id="result-theater" class="hidden w-full space-y-8 sticker-pop">
+                    <div class="text-center">
+                        <div id="status-badge" class="inline-block px-10 py-3 rounded-full text-white font-bold text-2xl shadow-2xl border-4 border-white mb-6">Status</div>
+                        <div class="text-8xl font-bold itim-font text-gray-800 drop-shadow-md" id="res-bmi">0.0</div>
+                    </div>
+
+                    <!-- Enhanced Health Gauge -->
+                    <div class="relative h-10 w-full bg-white rounded-full p-2 border-4 border-pink-100 shadow-inner overflow-hidden">
+                        <div id="health-gauge" class="h-full rounded-full transition-all duration-1000 shadow-lg" style="width: 0%; background: var(--p-pink);"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white/80 p-6 rounded-[35px] border-4 border-blue-100 shadow-lg text-center transform hover:scale-105 transition-all">
+                            <p class="text-xs font-bold text-gray-400 uppercase">พลังงานต่อวัน</p>
+                            <p id="res-bmr" class="text-3xl font-bold text-blue-500">0</p>
+                            <p class="text-[10px] text-gray-400">kcal / วัน</p>
+                        </div>
+                        <div class="bg-white/80 p-6 rounded-[35px] border-4 border-pink-100 shadow-lg text-center transform hover:scale-105 transition-all">
+                            <p class="text-xs font-bold text-gray-400 uppercase">น้ำหนักที่เหมาะสม</p>
+                            <p id="res-ideal" class="text-3xl font-bold text-pink-500">0</p>
+                            <p class="text-[10px] text-gray-400">กิโลกรัม</p>
+                        </div>
+                    </div>
+
+                    <!-- Character Chat Bubble -->
+                    <div class="bg-white p-6 rounded-[35px] border-4 border-pink-200 relative shadow-2xl">
+                        <div class="absolute -top-4 left-10 w-8 h-8 bg-white border-t-4 border-l-4 border-pink-200 rotate-45"></div>
+                        <p id="advice-text" class="text-gray-700 font-bold text-center italic text-lg"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kingdom Friends (Bottom Row) -->
+        <div class="flex justify-around mt-16 px-4">
+            <div class="char-wobble text-5xl cursor-pointer hover:scale-150 transition-all" title="น้องเจี๊ยบ">🐥</div>
+            <div class="char-wobble text-5xl cursor-pointer hover:scale-150 transition-all" title="น้องแมว">🐱</div>
+            <div class="char-wobble text-5xl cursor-pointer hover:scale-150 transition-all" title="น้องหมี">🐻</div>
+            <div class="char-wobble text-5xl cursor-pointer hover:scale-150 transition-all" title="น้องต่าย">🐰</div>
+        </div>
+    </div>
+
+    <!-- Sticker Toast Notification -->
+    <div id="toast" class="fixed top-10 left-1/2 -translate-x-1/2 bg-white border-4 border-pink-400 px-12 py-5 rounded-full shadow-2xl z-50 itim-font text-3xl hidden sticker-pop">
+        ปิ๊งงงง! ✨🌟
+    </div>
+
+    <script>
+        let currentChar = 'girl';
+
+        // Animated Background Clouds
+        function createClouds() {
+            const container = document.getElementById('clouds-container');
+            const icons = ['☁️', '🌸', '✨', '🎈', '⭐', '🍀'];
+            for(let i=0; i<25; i++) {
+                const c = document.createElement('div');
+                c.className = 'cloud-bg fixed pointer-events-none text-4xl';
+                c.innerText = icons[Math.floor(Math.random()*icons.length)];
+                c.style.left = '-100px';
+                c.style.top = Math.random() * 100 + 'vh';
+                c.style.animation = `float-horizontal ${Math.random() * 20 + 15}s linear infinite`;
+                c.style.animationDelay = `${Math.random() * 20}s`;
+                c.style.fontSize = `${Math.random() * 40 + 20}px`;
+                container.appendChild(c);
+            }
+        }
+
+        function setChar(c) {
+            currentChar = c;
+            const btnBoy = document.getElementById('btn-boy');
+            const btnGirl = document.getElementById('btn-girl');
+            
+            if(c === 'boy') {
+                btnBoy.classList.add('border-blue-400', 'scale-105');
+                btnBoy.classList.remove('bg-blue-100');
+                btnBoy.style.background = 'white';
+                btnGirl.classList.remove('border-pink-400', 'scale-105');
+                btnGirl.classList.add('bg-pink-100');
+            } else {
+                btnGirl.classList.add('border-pink-400', 'scale-105');
+                btnGirl.classList.remove('bg-pink-100');
+                btnGirl.style.background = 'white';
+                btnBoy.classList.remove('border-blue-400', 'scale-105');
+                btnBoy.classList.add('bg-blue-100');
+            }
+        }
+
+        function magicReveal() {
+            const w = parseFloat(document.getElementById('weight').value);
+            const h = parseFloat(document.getElementById('height').value);
+
+            if(!w || !h) {
+                showMagicalToast("อุ๊ย! ใส่ตัวเลขให้ครบก่อนนะจ๊ะที่รัก 🐾");
+                return;
+            }
+
+            const bmi = (w / Math.pow(h/100, 2)).toFixed(1);
+            const bmr = Math.round((10 * w) + (6.25 * h) - (5 * 25) + (currentChar === 'boy' ? 5 : -161));
+            const ideal = currentChar === 'boy' ? (h - 100) : (h - 110);
+
+            renderMagic(bmi, bmr, ideal);
+        }
+
+        function renderMagic(bmi, bmr, ideal) {
+            document.getElementById('idle-mascot').classList.add('hidden');
+            const theater = document.getElementById('result-theater');
+            theater.classList.remove('hidden');
+            
+            // Re-trigger animation
+            theater.classList.remove('sticker-pop');
+            void theater.offsetWidth;
+            theater.classList.add('sticker-pop');
+
+            document.getElementById('res-bmi').innerText = bmi;
+            document.getElementById('res-bmr').innerText = bmr;
+            document.getElementById('res-ideal').innerText = ideal;
+
+            const badge = document.getElementById('status-badge');
+            const gauge = document.getElementById('health-gauge');
+            const advice = document.getElementById('advice-text');
+            const kingPanda = document.getElementById('king-panda');
+
+            // Gauge Percent
+            let p = Math.min(Math.max((bmi / 40) * 100, 10), 100);
+            gauge.style.width = p + "%";
+
+            // King Panda Transformation
+            kingPanda.style.transition = "all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+
+            if(bmi < 18.5) {
+                badge.innerText = "บางกรอบดุจขนม";
+                badge.style.backgroundColor = "#bde0fe";
+                gauge.style.background = "linear-gradient(to right, #a2d2ff, #bde0fe)";
+                advice.innerText = "“เธอตัวเล็กเหมือนลูกเจี๊ยบเลย! ลองกินขนมปังและโปรตีนเพิ่มอีกนิดนะจ๊ะ”";
+                kingPanda.style.transform = "scale(0.8) translateY(10px)";
+            } else if(bmi <= 22.9) {
+                badge.innerText = "นางฟ้า/เทวดาเสกมา";
+                badge.style.backgroundColor = "#b9fbc0";
+                gauge.style.background = "linear-gradient(to right, #b9fbc0, #95d5b2)";
+                advice.innerText = "“ว้าว! หุ่นเป๊ะปังระดับพรีเมียมที่สุด รักษาความน่ารักนี้ไว้ตลอดไปนะคนเก่ง!”";
+                kingPanda.style.transform = "scale(1.1) rotate(5deg)";
+                spawnHearts();
+            } else if(bmi <= 24.9) {
+                badge.innerText = "นุ่มนิ่มน่ากอด";
+                badge.style.backgroundColor = "#ffdea3";
+                gauge.style.background = "linear-gradient(to right, #ffdea3, #f7d08a)";
+                advice.innerText = "“เริ่มนุ่มฟูเหมือนมาชเมลโล่แล้วนะ! ลองลดน้ำหวานแล้วมาเดินเล่นกับเค้ามั้ย?”";
+                kingPanda.style.transform = "scale(1.2)";
+            } else {
+                badge.innerText = "อวบอั๋นสุดเลิฟ";
+                badge.style.backgroundColor = "#ffafcc";
+                gauge.style.background = "linear-gradient(to right, #ffafcc, #fb6f92)";
+                advice.innerText = "“ตอนนี้ตัวกลมเป็นโดนัทเลย! มาเริ่มดูแลสุขภาพด้วยกันนะ จะได้อยู่เล่นกันนานๆ”";
+                kingPanda.style.transform = "scale(1.4) translateY(-10px)";
+            }
+        }
+
+        function spawnHearts() {
+            const icons = ['💖', '✨', '🌸', '🍭'];
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.className = 'heart-particle text-4xl';
+                    h.innerText = icons[Math.floor(Math.random()*icons.length)];
+                    h.style.left = Math.random() * 100 + 'vw';
+                    h.style.top = Math.random() * 100 + 'vh';
+                    document.body.appendChild(h);
+                    setTimeout(() => h.remove(), 2000);
+                }, i * 100);
+            }
+        }
+
+        function showMagicalToast(m) {
+            const t = document.getElementById('toast');
+            t.innerText = m;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 3000);
+        }
+
+        // Init World
+        createClouds();
+        setChar('girl');
+    </script>
+</body>
+</html>
